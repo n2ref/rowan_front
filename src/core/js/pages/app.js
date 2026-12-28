@@ -86,7 +86,7 @@ let PageApp = {
                     typeof response.user.id !== 'number' ||
                     typeof response.user.login !== 'string' ||
                     typeof response.user.name !== 'string' ||
-                    typeof response.user.avatar !== 'string' ||
+                    (typeof response.user.avatar !== 'string' && response.user.avatar !== false) ||
                     typeof response.system !== 'object' ||
                     typeof response.system.name !== 'string' ||
                     typeof response.modules !== 'object'
@@ -143,6 +143,35 @@ let PageApp = {
      */
     getModule: function () {
         return this._module;
+    },
+
+
+    /**
+     * Получение первых букв имени или логина пользователя для аватара
+     * @param {object} user
+     * @return {string}
+     */
+    _getUserInitials: function (user) {
+
+        let name   = typeof user.name === 'string' ? user.name.trim() : '';
+        let login  = typeof user.login === 'string' ? user.login.trim() : '';
+        let source = name || login;
+
+        if ( ! source) {
+            return '';
+        }
+
+        let words = source.split(/\s+/).filter(function (word) {
+            return word.length > 0;
+        });
+
+        if (words.length > 1) {
+            return words.slice(0, 2).map(function (word) {
+                return word.charAt(0);
+            }).join('').toUpperCase();
+        }
+
+        return source.substring(0, 2).toUpperCase();
     },
 
 
@@ -879,7 +908,8 @@ let PageApp = {
 
         $('.page-app .mdc-top-app-bar__section--align-end').empty();
         $('.page-app .mdc-top-app-bar__section--align-end').append(ejs.render(Tpl['app/navbar.html'], {
-            user: PageApp._user
+            user     : PageApp._user,
+            initials : PageApp._getUserInitials(PageApp._user)
         }));
 
         // Выход

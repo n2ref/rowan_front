@@ -139,10 +139,14 @@ function buildJs(name, minify) {
         },
         context: "window",
         plugins: [
-            nodeResolve(),
+            nodeResolve({browser: true}),
             rollupSourcemaps(),
             rollupCommonjs(),
-            rollupBabel({babelHelpers: 'bundled'}),
+            rollupBabel({
+                babelHelpers: 'bundled',
+                babelrc: false,
+                presets: [['@babel/preset-env']]
+            }),
         ]
     })
         .pipe(source(entry.js.file))
@@ -191,7 +195,7 @@ function buildCss(name, minify) {
 
 
 gulp.task('build_fonts', function () {
-    return pipeline(gulp.src(conf.fonts.src), gulp.dest(conf.fonts.dist));
+    return pipeline(gulp.src(conf.fonts.src, {encoding: false}), gulp.dest(conf.fonts.dist));
 });
 
 

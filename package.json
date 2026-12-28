@@ -4,7 +4,6 @@
   "description": "",
   "scripts": {
     "build": "gulp build && npm run test_js",
-    "build_fast": "gulp build_fast",
     "build_fonts": "gulp build_fonts",
     "watch": "gulp build_watch",
     "test_js": "eslint -c .eslintrc.json --max-warnings 100 --ext .js ./dist"
