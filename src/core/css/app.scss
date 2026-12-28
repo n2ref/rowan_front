@@ -7,6 +7,13 @@
     }
 
     .cabinet-user {
+        > .dropdown-toggle,
+        > .dropdown-toggle:hover,
+        > .dropdown-toggle:focus,
+        > .dropdown-toggle:active {
+            text-decoration: none;
+        }
+
         img,
         .cabinet-user-avatar {
             width: 32px;
